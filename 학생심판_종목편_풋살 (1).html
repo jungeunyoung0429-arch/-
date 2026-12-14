@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생심판 · 휘슬리더 — 표지 시안 & 교육 프로그램 틀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+/* ===== 토큰 ===== */
+:root{
+  --ink:#16304F;          /* 잉크 네이비 */
+  --ink-soft:#5B6B7E;
+  --whistle:#FFC53D;      /* 휘슬 옐로 (시그니처) */
+  --lv1:#3D7DD8;          /* 3급 · 소프트 블루 */
+  --lv2:#F2726F;          /* 2급 · 코럴 */
+  --lv3:#17A47C;          /* 1급 · 민트그린 */
+  --ssg:#16304F;          /* 미니게임 · 네이비 */
+  --paper:#FFFFFF;
+  --cream:#F5F7FA;
+  --line:#D8DEE7;
+  --grass-a:#C9E6C6;
+  --grass-b:#B7DCB6;
+  --grass-c:#A6D2A8;
+  --wood:#F3D9B4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#E7EBF1;
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--ink); -webkit-font-smoothing:antialiased;
+}
+.viewer{padding:14mm 6mm 20mm}
+.spread{
+  width:296mm; margin:0 auto 10mm; display:flex;
+  background:var(--paper); box-shadow:0 6px 26px rgba(22,48,79,.16);
+  page-break-after:always; break-after:page;
+}
+.page{
+  width:148mm; height:209mm; padding:11mm 10mm 9mm; position:relative; overflow:hidden;
+  background:var(--paper);
+}
+.page + .page{border-left:1px dashed #E4E8EE}
+.pnum{position:absolute; bottom:5.5mm; right:10mm; font-family:"Black Han Sans"; font-size:12pt; color:var(--ink); opacity:.75; letter-spacing:.5px}
+.spread .page:first-child .pnum{left:10mm; right:auto}
+.pnum::before{content:""; position:absolute; bottom:1.2mm; width:9mm; height:1px; background:var(--line)}
+.spread .page:first-child .pnum::before{left:-11mm}
+.spread .page:last-child .pnum::before{right:-11mm}
+.lv1 .pnum{color:var(--lv1)} .lv2 .pnum{color:var(--lv2)} .lv3 .pnum{color:var(--lv3)} .ssg .pnum{color:var(--ssg)}
+
+/* ===== 활동 페이지 헤더 ===== */
+.ahead{display:flex; align-items:flex-start; gap:6mm; border-bottom:2.2px solid var(--ink); padding-bottom:3.5mm; margin-bottom:5mm}
+.lv1 .ahead{border-color:var(--lv1)} .lv2 .ahead{border-color:var(--lv2)} .lv3 .ahead{border-color:var(--lv3)} .ssg .ahead{border-color:var(--ssg)}
+.badge{
+  flex:none; margin-top:1mm; border:1.6px solid currentColor; border-radius:99px;
+  padding:1.6mm 4.5mm; font-size:8.4pt; font-weight:800; letter-spacing:.2px; white-space:nowrap;
+}
+.lv1 .badge{color:var(--lv1)} .lv2 .badge{color:var(--lv2)} .lv3 .badge{color:var(--lv3)} .ssg .badge{color:var(--ssg)}
+.ahead h2{margin:0; font-size:17pt; font-weight:900; letter-spacing:-.4px; line-height:1.15}
+.lv1 .ahead h2{color:var(--lv1)} .lv2 .ahead h2{color:var(--lv2)} .lv3 .ahead h2{color:var(--lv3)} .ssg .ahead h2{color:var(--ssg)}
+.ahead .sub{margin:1mm 0 0; font-size:10pt; color:var(--ink-soft); font-weight:600}
+
+/* ===== 필드 패널 ===== */
+.field{width:100%; border-radius:4mm; overflow:hidden; margin-bottom:4.5mm; background:var(--grass-b)}
+.field svg{display:block; width:100%; height:auto}
+.field.plain{background:var(--cream); border:1px solid var(--line)}
+
+/* ===== 역량 매트릭스 (시그니처) ===== */
+.matrix{display:flex; gap:1.6mm; margin-bottom:4mm}
+.mg{flex:1.2; display:flex; flex-direction:column}
+.mg.cue{flex:.85} .mg.know{flex:1.65}
+.mg h5{
+  margin:0 0 1px; font-size:7.2pt; font-weight:800; color:#fff; text-align:center;
+  padding:1.5mm 0; border-radius:1.6mm 1.6mm 0 0; background:var(--ink); letter-spacing:-.2px;
+}
+.lv1 .mg h5{background:var(--lv1)} .lv2 .mg h5{background:var(--lv2)} .lv3 .mg h5{background:var(--lv3)} .ssg .mg h5{background:var(--ssg)}
+.cells{display:grid; grid-template-columns:1fr 1fr; gap:1px; flex:1}
+.mg.cue .cells{grid-template-columns:1fr}
+.cells span{
+  background:var(--cream); color:#93A0AE; font-size:6.6pt; font-weight:600; text-align:center;
+  display:flex; align-items:center; justify-content:center; padding:1.6mm .4mm; line-height:1.2;
+}
+.lv1 .cells span.on{background:#E7F0FC; color:var(--lv1); font-weight:800}
+.lv2 .cells span.on{background:#FDECEB; color:var(--lv2); font-weight:800}
+.lv3 .cells span.on{background:#E3F5EF; color:var(--lv3); font-weight:800}
+.ssg .cells span.on{background:#E5EAF2; color:var(--ssg); font-weight:800}
+
+/* ===== 방법 / 응용 ===== */
+.block{display:flex; gap:5mm; border-top:1.4px solid var(--line); padding-top:3mm; margin-bottom:3mm}
+.block h4{flex:none; width:19mm; margin:0; font-size:11pt; font-weight:900; line-height:1.2}
+.lv1 .block h4{color:var(--lv1)} .lv2 .block h4{color:var(--lv2)} .lv3 .block h4{color:var(--lv3)} .ssg .block h4{color:var(--ssg)}
+.block h4 em{display:block; font-style:normal; font-size:6.6pt; font-weight:600; color:#9AA6B4; letter-spacing:.3px; margin-top:.6mm}
+.block ol{margin:0; padding:0; list-style:none; counter-reset:r; flex:1}
+.block ol li{counter-increment:r; position:relative; padding-left:5.2mm; font-size:8.3pt; line-height:1.45; margin-bottom:1.3mm; color:#25384E}
+.block ol li::before{
+  content:counter(r); position:absolute; left:0; top:.3mm; width:3.6mm; height:3.6mm; border-radius:50%;
+  background:var(--ink); color:#fff; font-size:6.2pt; font-weight:800; display:flex; align-items:center; justify-content:center;
+}
+.lv1 .block ol li::before{background:var(--lv1)} .lv2 .block ol li::before{background:var(--lv2)}
+.lv3 .block ol li::before{background:var(--lv3)} .ssg .block ol li::before{background:var(--ssg)}
+.block ol li b{font-weight:800}
+.tipbox{
+  border-radius:2.5mm; background:#FFF8E4; border:1.2px solid #FFE1A3; padding:2.6mm 3.2mm;
+  font-size:7.9pt; line-height:1.5; color:#5C4A18;
+}
+.tipbox strong{display:inline-block; font-weight:900; color:#8A6A12; margin-right:1.5mm}
+
+/* ===== 표지 ===== */
+.cover{background:var(--ink); color:#fff; display:flex; flex-direction:column; justify-content:space-between}
+.cover .eyebrow{font-size:8.6pt; letter-spacing:3px; font-weight:700; color:var(--whistle)}
+.cover h1{font-family:"Black Han Sans"; font-size:31pt; line-height:1.24; margin:6mm 0 0; letter-spacing:-1px}
+.cover h1 span{color:var(--whistle)}
+.cover .sub{margin-top:5mm; font-size:11.4pt; font-weight:700; color:#C9D6E6}
+.cover .sub small{display:block; font-size:8.6pt; font-weight:500; color:#8FA4BC; margin-top:2mm; line-height:1.6}
+.cover .mark{align-self:flex-start}
+.cover .foot{font-size:8pt; color:#8FA4BC; display:flex; justify-content:space-between; align-items:flex-end}
+.cover .foot b{font-family:"Black Han Sans"; font-size:12pt; color:#fff; letter-spacing:.5px}
+
+/* ===== 일반 본문 페이지 ===== */
+.phead{border-bottom:2.2px solid var(--ink); padding-bottom:3mm; margin-bottom:5mm}
+.phead .kr{font-size:16pt; font-weight:900; letter-spacing:-.5px}
+.phead .en{font-size:8pt; color:#9AA6B4; font-weight:600; letter-spacing:1px; margin-left:2mm}
+p.lead{font-size:9.3pt; line-height:1.72; color:#2B3F56; margin:0 0 4mm}
+.quote{font-family:"Jua"; font-size:13pt; line-height:1.7; color:var(--ink)}
+.small{font-size:7.6pt; color:var(--ink-soft); line-height:1.6}
+
+/* 목차 */
+.toc-sec{margin-bottom:5.5mm}
+.toc-sec .lvtag{display:inline-flex; align-items:center; gap:2mm; font-size:9.4pt; font-weight:900; margin-bottom:2mm}
+.toc-sec .dot{width:3.2mm; height:3.2mm; border-radius:50%}
+.toc-sec ul{margin:0; padding:0; list-style:none}
+.toc-sec li{display:flex; align-items:baseline; font-size:8.4pt; color:#33465C; padding:.9mm 0}
+.toc-sec li span:first-child{white-space:nowrap}
+.toc-sec li i{flex:1; border-bottom:1px dotted #C4CDD8; margin:0 2mm; transform:translateY(-1mm)}
+.toc-sec li span:last-child{font-weight:700; color:var(--ink-soft); font-size:8pt}
+
+/* 범례 */
+.legend{display:grid; grid-template-columns:1fr 1fr; gap:3mm 5mm; margin-top:2mm}
+.legend div{display:flex; align-items:center; gap:2.5mm; font-size:8.2pt; font-weight:600; color:#33465C}
+.cards3{display:grid; gap:3mm}
+.card{border:1.4px solid var(--line); border-radius:3mm; padding:3.4mm 4mm}
+.card h6{margin:0 0 1.5mm; font-size:9.6pt; font-weight:900; display:flex; align-items:center; gap:2mm}
+.card p{margin:0; font-size:8pt; line-height:1.55; color:#42566D}
+.chip{font-size:6.8pt; font-weight:800; padding:.8mm 2mm; border-radius:99px; color:#fff}
+
+@media print{
+  body{background:#fff}
+  .viewer{padding:0}
+  .spread{margin:0; box-shadow:none}
+  .page + .page{border-left:none}
+}
+@page{size:A4 landscape; margin:0}
+</style>
+</head>
+<body>
+<div class="viewer">
+
+<div class="spread">
+  <section class="page">
+    <span class="pnum">01</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">경기 한눈에 보기</h2><p class="sub">인원 · 시간 · 코트 · 심판</p></div>
+    </div>
+    <div class="field plain" style="padding:3.5mm">
+      <svg viewBox="0 0 560 226">
+        <rect x="60" y="18" width="440" height="180" fill="#EAF1F8" stroke="#16304F" stroke-width="2.4"/>
+        <line x1="280" y1="18" x2="280" y2="198" stroke="#16304F" stroke-width="1.8"/>
+        <circle cx="280" cy="108" r="26" fill="none" stroke="#16304F" stroke-width="1.8"/>
+        <path d="M60 48 a60 60 0 0 1 0 120" fill="none" stroke="#16304F" stroke-width="1.8"/>
+        <path d="M500 48 a60 60 0 0 0 0 120" fill="none" stroke="#16304F" stroke-width="1.8"/>
+        <rect x="46" y="92" width="14" height="32" fill="#fff" stroke="#16304F" stroke-width="2"/>
+        <rect x="500" y="92" width="14" height="32" fill="#fff" stroke="#16304F" stroke-width="2"/>
+        <circle cx="102" cy="108" r="3.2" fill="#16304F"/><circle cx="458" cy="108" r="3.2" fill="#16304F"/>
+        <circle cx="156" cy="108" r="3.6" fill="#F2726F"/><circle cx="404" cy="108" r="3.6" fill="#F2726F"/>
+        <text x="102" y="78" text-anchor="middle" font-size="9.5" fill="#16304F">페널티 마크 6m</text>
+        <text x="176" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#C9504D">제2 페널티 마크 10m</text>
+        <text x="150" y="42" font-size="9.5" fill="#16304F">페널티 에어리어 · 반지름 6m 사분원</text>
+        <text x="316" y="102" font-size="9.5" fill="#16304F">센터 서클 반지름 3m</text>
+        <rect x="200" y="200" width="70" height="8" fill="#FFD98A" stroke="#D9A200" stroke-width="1.2"/>
+        <rect x="290" y="200" width="70" height="8" fill="#FFD98A" stroke="#D9A200" stroke-width="1.2"/>
+        <text x="280" y="220" text-anchor="middle" font-size="9.5" fill="#8A6A12">교체 구역 (각 5m) — 자유 교체는 이 구역에서만</text>
+        <path d="M60 12 H500" stroke="#16304F" stroke-width="1.2"/><path d="M60 8v8M500 8v8" stroke="#16304F" stroke-width="1.2"/>
+        <text x="280" y="8" text-anchor="middle" font-size="10" font-weight="700" fill="#16304F">길이 25 ~ 42 m (국제경기 38 ~ 42 m)</text>
+        <path d="M526 18 V198" stroke="#16304F" stroke-width="1.2"/><path d="M522 18h8M522 198h8" stroke="#16304F" stroke-width="1.2"/>
+        <text x="540" y="108" font-size="10" font-weight="700" fill="#16304F" transform="rotate(90 540 108)">너비 16 ~ 25 m</text>
+        <text x="30" y="108" font-size="9.5" font-weight="700" fill="#16304F" transform="rotate(-90 30 108)">골 3 × 2 m</text>
+      </svg>
+    </div>
+    <table style="width:100%; border-collapse:collapse; font-size:7.8pt">
+      <tr style="background:var(--ink); color:#fff"><th style="padding:1.7mm; text-align:left; width:20%">구분</th><th style="padding:1.7mm; text-align:left">공식 규정 (FIFA 풋살 경기규칙)</th><th style="padding:1.7mm; text-align:left; width:32%">학교 적용 예시</th></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">인원</td><td style="padding:1.7mm">한 팀 5명(골키퍼 포함) · 3명 미만이면 경기 불가</td><td style="padding:1.7mm">5명 · 체육관 한 면에 2코트</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">경기 시간</td><td style="padding:1.7mm">전 · 후반 각 20분 <b>실제 경기 시간</b>(경기가 멈추면 시계도 멈춤) · 하프타임 15분 이내</td><td style="padding:1.7mm">전 · 후반 각 10분 러닝타임</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">타임아웃</td><td style="padding:1.7mm">각 팀 피리어드당 1회 · 1분</td><td style="padding:1.7mm">동일 적용 (학생 타임키퍼가 관리)</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">교체</td><td style="padding:1.7mm">횟수 제한 없는 <b>자유 교체</b> · 반드시 교체 구역에서 · 나간 뒤 들어온다</td><td style="padding:1.7mm">자유 교체 · 전원 출전 권장</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">볼</td><td style="padding:1.7mm">4호 · 둘레 62 ~ 64cm · 잘 튀지 않는 저반발 볼</td><td style="padding:1.7mm">4호 풋살볼</td></tr>
+      <tr><td style="padding:1.7mm; font-weight:800">심판</td><td style="padding:1.7mm">주심 1 · 제2심판 1 (대회에 따라 제3심판 · 타임키퍼)</td><td style="padding:1.7mm">주심 1 · 제2심판 1 · 타임키퍼 1 · 기록 1</td></tr>
+    </table>
+    <p class="small" style="margin-top:2.5mm">※ 학교 적용 예시는 수업 여건에 맞춘 안내입니다. 대회 참가 시에는 해당 대회요강을 먼저 확인하세요.</p>
+  </section>
+  <section class="page">
+    <span class="pnum">02</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">축구와 풋살, 무엇이 다른가</h2><p class="sub">축구를 먼저 배운 학급을 위한 대비표</p></div>
+    </div>
+    <p class="lead" style="font-size:8.6pt">두 종목은 닮아 보이지만 <b>심판이 하는 일은 꽤 다릅니다.</b> 축구편을 먼저 배운 학급이라면 이 표의 오른쪽만 새로 익히면 됩니다.</p>
+    <table style="width:100%; border-collapse:collapse; font-size:7.7pt">
+      <tr style="background:var(--ink); color:#fff"><th style="padding:1.7mm; text-align:left; width:22%">항목</th><th style="padding:1.7mm; text-align:left; width:39%">축구</th><th style="padding:1.7mm; text-align:left">풋살</th></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">인원 · 코트</td><td style="padding:1.7mm">11명 · 90~120 × 45~90m 잔디</td><td style="padding:1.7mm; background:#FFFBEF">5명 · 25~42 × 16~25m 실내 바닥</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">볼</td><td style="padding:1.7mm">5호 · 잘 튀는 볼</td><td style="padding:1.7mm; background:#FFFBEF">4호 · 저반발 볼</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">시간</td><td style="padding:1.7mm">전 · 후반 45분 + 추가시간(시계는 계속 감)</td><td style="padding:1.7mm; background:#FFFBEF">전 · 후반 20분 <b>실제 시간</b>(멈추면 시계도 멈춤) · 타임아웃 있음</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">옆줄 아웃</td><td style="padding:1.7mm"><b>스로인</b> — 손으로 던진다</td><td style="padding:1.7mm; background:#FFFBEF"><b>킥인</b> — 발로 찬다 · 직접 득점 인정 안 됨</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">골키퍼 재개</td><td style="padding:1.7mm"><b>골킥</b> — 골 에어리어에서 찬다</td><td style="padding:1.7mm; background:#FFFBEF"><b>골클리어런스</b> — 골키퍼가 <b>손으로 던져</b> 재개한다</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">시간 압박</td><td style="padding:1.7mm">특별한 제한 없음</td><td style="padding:1.7mm; background:#FFFBEF"><b>4초 룰</b> — 킥인 · 코너킥 · 프리킥 · 골클리어런스 모두 4초 안에</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">반칙 관리</td><td style="padding:1.7mm">경고 · 퇴장으로 관리</td><td style="padding:1.7mm; background:#FFFBEF">경고 · 퇴장 + <b>팀 누적 파울</b>을 계속 세어야 한다</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">오프사이드</td><td style="padding:1.7mm">있음 (부심이 라인을 본다)</td><td style="padding:1.7mm; background:#FFFBEF"><b>없음</b> — 대신 두 심판이 접촉과 시간을 나눠 본다</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">교체</td><td style="padding:1.7mm">정해진 인원 · 정해진 때에만</td><td style="padding:1.7mm; background:#FFFBEF">횟수 제한 없는 자유 교체 (교체 구역에서)</td></tr>
+      <tr><td style="padding:1.7mm; font-weight:800">심판진</td><td style="padding:1.7mm">주심 1 + 부심 2 (깃발 신호)</td><td style="padding:1.7mm; background:#FFFBEF">주심 1 + 제2심판 1 (둘 다 휘슬을 분다)</td></tr>
+    </table>
+    <div class="tipbox" style="margin-top:4mm"><strong>세 가지만 바꿔 기억하기</strong>① 던지지 말고 <b>찬다</b>(킥인) ② 모든 재개는 <b>4초 안에</b> ③ 반칙은 <b>쌓인다</b>(누적 파울). 축구를 아는 학생이라면 이 세 가지로 풋살 판정의 절반이 해결됩니다.</div>
+  </section>
+</div>
+<div class="spread">
+  <section class="page">
+    <span class="pnum">03</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">경기 방법과 재개</h2><p class="sub">재개 6가지와 4초 룰</p></div>
+    </div>
+    <table style="width:100%; border-collapse:collapse; font-size:7.7pt; margin-bottom:3.5mm">
+      <tr style="background:var(--ink); color:#fff"><th style="padding:1.6mm; text-align:left; width:20%">재개 방법</th><th style="padding:1.6mm; text-align:left; width:33%">언제</th><th style="padding:1.6mm; text-align:left">어떻게</th></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">킥오프</td><td style="padding:1.7mm">경기 시작 · 후반 시작 · 득점 후</td><td style="padding:1.7mm">센터 마크에서 어느 방향으로든. 상대는 3m 밖. 직접 득점 인정</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">킥인</td><td style="padding:1.7mm">볼 전체가 터치라인을 넘었을 때</td><td style="padding:1.7mm">라인 위 또는 밖에 볼을 놓고 <b>발로</b> 찬다. 상대는 5m 밖. <b>직접 득점 인정 안 됨</b></td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">골클리어런스</td><td style="padding:1.7mm">공격 팀이 마지막에 건드린 볼이 골라인을 넘었을 때</td><td style="padding:1.7mm">골키퍼가 페널티 에어리어 안에서 <b>손으로 던져</b> 재개. 직접 득점 인정 안 됨</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">코너킥</td><td style="padding:1.7mm">수비 팀이 마지막에 건드린 볼이 골라인을 넘었을 때</td><td style="padding:1.7mm">코너 아크에서. 상대는 5m 밖. 직접 득점 인정</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.7mm; font-weight:800">프리킥</td><td style="padding:1.7mm">반칙이 일어났을 때</td><td style="padding:1.7mm">직접 / 간접. 상대는 5m 밖. 직접 프리킥 반칙은 <b>누적 파울로 기록</b></td></tr>
+      <tr><td style="padding:1.7mm; font-weight:800">페널티킥</td><td style="padding:1.7mm">페널티 에어리어 안에서 수비 팀이 직접 프리킥 반칙</td><td style="padding:1.7mm">페널티 마크(6m)에서 1대1</td></tr>
+    </table>
+    <div class="field plain" style="padding:3.5mm">
+      <svg viewBox="0 0 560 130">
+        <text x="16" y="22" font-size="12" font-weight="800" fill="#B0871A">4초 룰 — 풋살 심판의 가장 바쁜 일</text>
+        <rect x="16" y="34" width="528" height="46" rx="8" fill="#FFF8E4" stroke="#FFE1A3" stroke-width="1.6"/>
+        <circle cx="70" cy="57" r="16" fill="#FFC53D"/><text x="70" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#5C4A18">4</text>
+        <text x="100" y="52" font-size="11" fill="#5C4A18"><tspan font-weight="800">킥인 · 코너킥 · 프리킥 · 골클리어런스</tspan>는 준비된 순간부터 4초 안에 이루어져야 합니다.</text>
+        <text x="100" y="70" font-size="11" fill="#5C4A18">골키퍼도 <tspan font-weight="800">자기 진영에서 볼을 4초 넘게</tspan> 가지고 있을 수 없습니다.</text>
+        <text x="16" y="102" font-size="11" fill="#42566D">주심은 손을 들어 <tspan font-weight="800">손가락으로 1 · 2 · 3 · 4를 세어 보입니다.</tspan> 모두가 볼 수 있게 세는 것이 핵심입니다.</text>
+        <text x="16" y="120" font-size="11" fill="#42566D">4초를 넘기면 볼은 상대 팀에게 넘어갑니다. (재개 종류에 따라 상대 팀 킥인 또는 상대 팀 간접 프리킥)</text>
+      </svg>
+    </div>
+    <div class="tipbox"><strong>휘슬리더에게</strong>4초 세기는 학생심판이 <b>가장 빨리 잘하게 되는 기술</b>입니다. 손가락을 크게 펴서 세면 선수들이 스스로 서두르기 때문에 경기 속도가 살아납니다.</div>
+  </section>
+  <section class="page">
+    <span class="pnum">04</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">핵심 규칙 TOP 10</h2><p class="sub">이것만 알아도 경기를 운영할 수 있다</p></div>
+    </div>
+    <div style="display:grid; gap:2.2mm">
+      <div class="card" style="padding:2.4mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--ink)">01</span>옆줄을 넘으면 킥인</h6><p style="font-size:7.4pt">손으로 던지지 않습니다. 볼을 라인 위나 밖에 <b>멈춰 놓고</b> 발로 차며, 킥인으로 직접 넣은 골은 인정되지 않습니다.</p></div>
+      <div class="card" style="padding:2.4mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--ink)">02</span>골키퍼는 손으로 던져 재개한다</h6><p style="font-size:7.4pt">공격 팀이 낸 골라인 아웃은 골클리어런스입니다. 골키퍼가 페널티 에어리어 안에서 손으로 던져 시작하고, 이 역시 직접 득점은 인정되지 않습니다.</p></div>
+      <div class="card" style="padding:2.4mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--ink)">03</span>모든 재개는 4초 안에</h6><p style="font-size:7.4pt">킥인 · 코너킥 · 프리킥 · 골클리어런스. 주심이 손가락으로 세고, 넘기면 볼이 상대에게 넘어갑니다.</p></div>
+      <div class="card" style="padding:2.4mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--ink)">04</span>골키퍼도 4초, 그리고 한 번만</h6><p style="font-size:7.4pt">골키퍼는 자기 진영에서 볼을 4초 넘게 가질 수 없습니다. 또한 동료가 준 볼을 처리한 뒤, 상대가 건드리거나 볼이 상대 진영에 갔다 오기 전에는 다시 소유할 수 없습니다.</p></div>
+      <div class="card" style="padding:2.4mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--ink)">05</span>상대는 5m 밖으로</h6><p style="font-size:7.4pt">킥인 · 코너킥 · 프리킥에서 상대는 볼에서 5m 떨어져야 합니다. 킥오프는 3m입니다. 거리를 안 지키면 경고 대상입니다.</p></div>
+      <div class="card" style="padding:2.4mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--ink)">06</span>슬라이딩 태클은 하지 않는다</h6><p style="font-size:7.4pt">상대를 향한 슬라이딩 태클은 금지입니다. 바닥이 단단한 실내에서 가장 위험한 장면이므로 학교 경기에서는 <b>엄격하게</b> 봅니다.</p></div>
+      <div class="card" style="padding:2.4mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--ink)">07</span>오프사이드가 없다</h6><p style="font-size:7.4pt">골 앞에 미리 서 있어도 됩니다. 대신 좁은 코트에서 몸싸움과 시간 관리가 판정의 중심이 됩니다.</p></div>
+      <div class="card" style="padding:2.4mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--ink)">08</span>자유 교체, 대신 순서가 있다</h6><p style="font-size:7.4pt">경기 중 언제든 바꿀 수 있지만 <b>교체 구역에서</b>, 나갈 선수가 완전히 나온 뒤 들어갑니다. 순서를 어기면 경고입니다.</p></div>
+      <div class="card" style="padding:2.4mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--ink)">09</span>타임아웃과 실제 경기 시간</h6><p style="font-size:7.4pt">각 팀은 한 피리어드에 1분 타임아웃을 한 번 쓸 수 있습니다. 공이 멈춰 있고 <b>그 팀이 재개할 차례일 때</b> 줍니다. 전반에 쓰지 않았다고 후반에 두 번 쓸 수는 없습니다.</p></div>
+      <div class="card" style="padding:2.4mm 3mm; border-color:#FFE1A3; background:#FFFBEF"><h6 style="font-size:8.4pt; margin-bottom:.6mm"><span class="chip" style="background:var(--whistle); color:#5C4A18">10</span>반칙은 쌓인다 — 누적 파울</h6><p style="font-size:7.4pt">직접 프리킥에 해당하는 반칙은 팀별로 세어 둡니다. 한 피리어드에 <b>6번째 누적 파울부터</b> 상대에게 제2 페널티 마크(10m) 킥이 주어집니다. 자세한 내용은 다음 쪽에서.</p></div>
+    </div>
+  </section>
+</div>
+<div class="spread">
+  <section class="page">
+    <span class="pnum">05</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">누적 파울과 헷갈리는 장면</h2><p class="sub">세는 판정 · 가르는 기준</p></div>
+    </div>
+    <div class="field plain" style="padding:3.5mm">
+      <svg viewBox="0 0 560 150">
+        <rect x="14" y="14" width="290" height="122" rx="8" fill="#EAF1F8"/>
+        <text x="30" y="36" font-size="11.5" font-weight="800" fill="#16304F">누적 파울은 이렇게 센다</text>
+        <circle cx="46" cy="62" r="11" fill="#fff" stroke="#16304F" stroke-width="1.6"/><text x="46" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#16304F">1</text>
+        <circle cx="74" cy="62" r="11" fill="#fff" stroke="#16304F" stroke-width="1.6"/><text x="74" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#16304F">2</text>
+        <circle cx="102" cy="62" r="11" fill="#fff" stroke="#16304F" stroke-width="1.6"/><text x="102" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#16304F">3</text>
+        <circle cx="130" cy="62" r="11" fill="#fff" stroke="#16304F" stroke-width="1.6"/><text x="130" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#16304F">4</text>
+        <circle cx="158" cy="62" r="11" fill="#fff" stroke="#16304F" stroke-width="1.6"/><text x="158" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#16304F">5</text>
+        <circle cx="192" cy="62" r="14" fill="#F2726F"/><text x="192" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">6</text>
+        <text x="220" y="60" font-size="10" font-weight="800" fill="#C9504D">부터</text>
+        <text x="220" y="74" font-size="10" font-weight="800" fill="#C9504D">10m 킥</text>
+        <text x="30" y="98" font-size="10.5" fill="#42566D">직접 프리킥에 해당하는 반칙만 셉니다.</text>
+        <text x="30" y="114" font-size="10.5" fill="#42566D">전반 · 후반 각각 새로 셉니다.</text>
+        <text x="30" y="130" font-size="10.5" fill="#42566D">기록원이 소리 내어 알려 주는 것이 안전합니다.</text>
+
+        <rect x="316" y="14" width="230" height="122" rx="8" fill="#FDF3F2"/>
+        <text x="332" y="36" font-size="11.5" font-weight="800" fill="#C9504D">제2 페널티 마크 킥</text>
+        <line x1="332" y1="112" x2="530" y2="112" stroke="#16304F" stroke-width="2"/>
+        <rect x="416" y="104" width="30" height="8" fill="#fff" stroke="#16304F" stroke-width="1.6"/>
+        <circle cx="431" cy="88" r="3.5" fill="#16304F"/><text x="440" y="92" font-size="9" fill="#16304F">6m</text>
+        <circle cx="431" cy="62" r="4.5" fill="#F2726F"/><text x="442" y="66" font-size="9" font-weight="700" fill="#C9504D">10m</text>
+        <use href="#kid" width="26" height="40" x="418" y="26" style="color:#F2A93B"/>
+        <text x="332" y="130" font-size="10" fill="#7A5150">벽을 세울 수 없고, 골을 향해 직접 차야 합니다.</text>
+      </svg>
+    </div>
+    <table style="width:100%; border-collapse:collapse; font-size:7.6pt; margin-top:1mm">
+      <tr style="background:var(--ink); color:#fff"><th style="padding:1.6mm; text-align:left; width:24%">장면</th><th style="padding:1.6mm; text-align:left">반칙이 아니다</th><th style="padding:1.6mm; text-align:left">반칙이다</th></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.9mm; font-weight:800">킥인</td><td style="padding:1.9mm; background:#F2FAF7">볼을 라인 위나 밖에 멈춰 놓고, 4초 안에 발로 찼다</td><td style="padding:1.9mm; background:#FDF3F2">굴러가는 볼을 찼다 · 4초를 넘겼다 · 볼이 코트 안에 놓였다 → 상대 팀 킥인</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.9mm; font-weight:800">골키퍼</td><td style="padding:1.9mm; background:#F2FAF7">상대 진영을 거쳐 온 볼을 다시 잡았다 · 상대가 건드린 볼을 잡았다</td><td style="padding:1.9mm; background:#FDF3F2">자기 진영에서 4초를 넘겼다 · 동료가 준 볼을 상대 접촉 없이 다시 소유했다</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.9mm; font-weight:800">몸싸움</td><td style="padding:1.9mm; background:#F2FAF7">어깨 대 어깨로 겨루며 볼을 다투었다</td><td style="padding:1.9mm; background:#FDF3F2">상대를 향해 슬라이딩했다 · 밀었다 · 잡았다 → 직접 프리킥 + <b>누적 파울 1</b></td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.9mm; font-weight:800">실내 천장</td><td style="padding:1.9mm; background:#F2FAF7">천장에 닿지 않고 벽이나 구조물 없이 지나갔다</td><td style="padding:1.9mm; background:#FDF3F2">천장이나 천장 구조물에 닿았다 &rarr; <b>아웃</b>. 마지막에 닿은 팀의 상대가, 천장에 닿은 지점 바로 아래에서 가장 가까운 터치라인에서 킥인</td></tr>
+      <tr><td style="padding:1.9mm; font-weight:800">교체</td><td style="padding:1.9mm; background:#F2FAF7">나갈 선수가 완전히 나온 뒤 교체 구역으로 들어갔다</td><td style="padding:1.9mm; background:#FDF3F2">코트 아무 데서나 들어갔다 · 나가기 전에 들어갔다 → 경고</td></tr>
+    </table>
+    <div class="tipbox" style="margin-top:3mm"><strong>기록이 곧 판정</strong>누적 파울은 &lsquo;보는 판정&rsquo;이 아니라 <b>&lsquo;세는 판정&rsquo;</b>입니다. 기록을 맡은 학생이 매 반칙마다 &ldquo;파란 팀 3번째&rdquo;처럼 소리 내어 알려 주면 두 심판 모두 놓치지 않습니다.</div>
+  </section>
+  <section class="page">
+    <span class="pnum">06</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">두 심판의 협력</h2><p class="sub">주심과 제2심판 · 대각선 반대편</p></div>
+    </div>
+    <div class="field">
+      <svg viewBox="0 0 560 214">
+        <rect width="560" height="214" fill="#B7DCB6"/>
+        <rect x="46" y="16" width="468" height="180" fill="#A6D2A8" stroke="#fff" stroke-width="3"/>
+        <line x1="280" y1="16" x2="280" y2="196" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="280" cy="106" r="24" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <path d="M46 46 a60 60 0 0 1 0 120" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <path d="M514 46 a60 60 0 0 0 0 120" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <rect x="34" y="90" width="12" height="32" fill="#EFF3F7" stroke="#16304F" stroke-width="2"/>
+        <rect x="514" y="90" width="12" height="32" fill="#EFF3F7" stroke="#16304F" stroke-width="2"/>
+        <line x1="60" y1="20" x2="270" y2="20" stroke="#16304F" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="290" y1="192" x2="500" y2="192" stroke="#16304F" stroke-width="3" stroke-dasharray="8 6"/>
+        <use href="#ref" width="44" height="68" x="150" y="26"/>
+        <use href="#ref" width="44" height="68" x="366" y="130"/>
+        <text x="172" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#16304F">주심</text>
+        <text x="388" y="208" text-anchor="middle" font-size="11" font-weight="800" fill="#16304F">제2심판</text>
+        <path d="M194 60 L360 148" stroke="#F2726F" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <text x="272" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#C9504D">서로를 마주 보며 눈을 맞춘다</text>
+        <use href="#kid" width="34" height="52" x="230" y="60" style="color:#F2A93B"/>
+        <use href="#kid" width="34" height="52" x="300" y="120" style="color:#7FC4E8"/>
+        <use href="#ball" width="16" height="16" x="272" y="96"/>
+      </svg>
+    </div>
+    <div style="display:flex; gap:3mm; margin-bottom:3mm">
+      <div class="card" style="flex:1; padding:2.8mm 3mm; border-color:#C7D3E2"><h6 style="font-size:8.4pt">주심</h6><p style="font-size:7.4pt">경기를 시작하고 최종 결정을 내립니다. 볼이 있는 쪽 절반을 맡아 접촉과 반칙을 보고, 4초를 손가락으로 셉니다.</p></div>
+      <div class="card" style="flex:1; padding:2.8mm 3mm; border-color:#C7D3E2"><h6 style="font-size:8.4pt">제2심판</h6><p style="font-size:7.4pt">축구의 부심과 달리 <b>휘슬을 붑니다.</b> 반대편 절반, 교체 구역, 골라인 아웃과 누적 파울을 함께 봅니다.</p></div>
+    </div>
+    <div class="block" style="border-top-color:var(--line)">
+      <h4 style="color:var(--ink)">약속<em>Teamwork</em></h4>
+      <ol>
+        <li>두 심판은 항상 <b>대각선 반대편</b>에 선다. 같은 쪽에 몰리면 코트 절반이 비어 버린다.</li>
+        <li>판정 직후에는 서로 <b>눈을 맞춘다.</b> 상대가 다른 것을 봤다면 표정에서 먼저 드러난다.</li>
+        <li>동시에 휘슬이 울렸는데 판정이 다르면, 서로 <b>어디에서 봤는지</b>를 먼저 확인한다. 그래도 갈리면 <b>주심의 결정</b>으로 하나를 낸다.</li>
+        <li>판단이 엇갈리면 협의 판정 3초 절차를 쓰고, 결론은 두 사람이 함께 알린다.</li>
+        <li>누적 파울 수는 반칙 때마다 기록원과 눈짓으로 확인한다.</li>
+      </ol>
+    </div>
+    <div class="tipbox"><strong>수업에서</strong>주심과 제2심판은 <b>다른 반 · 다른 모둠 학생</b>으로 짝지어 보세요. 친한 사이일수록 서로의 판정을 그냥 넘기기 쉽습니다.</div>
+  </section>
+</div>
+<div class="spread">
+  <section class="page ssg">
+      <span class="pnum">07</span>
+      <div class="ahead">
+        <span class="badge">심판 훈련 게임 · 풋살</span>
+        <div><h2>4초 폭탄 돌리기</h2><p class="sub">손가락이 곧 시계다</p></div>
+      </div>
+      <div class="field"><svg viewBox="0 0 560 220"><rect width="560" height="220" fill="#EFE3D2"/><rect x="24" y="14" width="512" height="192" fill="#F4E3CF" stroke="#fff" stroke-width="3"/>
+        <line x1="24" y1="120" x2="536" y2="120" stroke="#fff" stroke-width="4"/>
+        <use href="#kid" width="46" height="72" x="96" y="122" style="color:#F2A93B"/>
+        <use href="#ball" width="20" height="20" x="80" y="176"/>
+        <text x="119" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5C4A18">킥인 하는 사람</text>
+        <use href="#ref" width="50" height="78" x="268" y="112"/>
+        <path d="M300 140 L332 100" stroke="#25313F" stroke-width="7" stroke-linecap="round"/>
+        <path d="M328 96 v-18M337 96 v-22M346 98 v-18M355 102 v-14" stroke="#F8D6B6" stroke-width="4.4" stroke-linecap="round"/>
+        <text x="292" y="204" text-anchor="middle" font-size="10.5" font-weight="800" fill="#16304F">심판 · 손가락으로 크게 센다</text>
+        <circle cx="452" cy="72" r="36" fill="#FFC53D"/>
+        <text x="452" y="82" text-anchor="middle" font-size="28" font-weight="800" fill="#5C4A18">4</text>
+        <path d="M478 44 q14 -14 26 -6" stroke="#C9504D" stroke-width="3" fill="none"/>
+        <circle cx="508" cy="34" r="5" fill="#C9504D"/>
+        <text x="452" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#C9504D">넘기면 &ldquo;펑!&rdquo;</text>
+        <text x="452" y="152" text-anchor="middle" font-size="10.5" fill="#7A5150">상대 팀 킥인</text>
+        <rect x="36" y="26" width="212" height="52" rx="8" fill="#fff" opacity=".95"/>
+        <text x="50" y="46" font-size="11.5" font-weight="800" fill="#16304F">폭탄은 볼이다</text>
+        <text x="50" y="66" font-size="10.5" fill="#42566D">4초 안에 넘겨야 산다</text>
+      </svg></div>
+      <div class="matrix">
+      <div class="mg cue"><h5>판정 단서</h5><div class="cells"><span class="on">시각</span><span class="on">청각</span><span>접촉</span></div></div>
+      <div class="mg know"><h5>규칙 지식</h5><div class="cells"><span>규칙 적용</span><span>반칙 식별</span><span class="on">경기 흐름</span><span class="on">재개 방법</span><span>기록·진행</span><span>예외 상황</span></div></div>
+      <div class="mg"><h5>수행 기능</h5><div class="cells"><span>휘슬 강약</span><span class="on">시그널 정확</span><span class="on">위치 선정</span><span>시선 이동</span></div></div>
+      <div class="mg"><h5>태도 자질</h5><div class="cells"><span>공정성</span><span class="on">일관성</span><span class="on">침착함</span><span>소통·존중</span></div></div>
+      <div class="mg"><h5>압박 조건</h5><div class="cells"><span class="on">시간</span><span>공간</span><span class="on">소음</span><span>관계</span></div></div>
+    </div>
+      <div class="block">
+        <h4>방법<em>Rules</em></h4>
+        <ol>
+        <li>세 명이 한 조가 되어 <b>킥인 하는 사람 · 심판 · 기록</b>을 정한다. 볼이 곧 <b>폭탄</b>이다.</li>
+        <li>볼이 라인에 놓이고 준비가 된 순간부터 심판은 <b>손가락을 크게 펴서</b> 1 · 2 · 3 · 4를 센다. 소리도 함께 낸다.</li>
+        <li>4초 안에 차면 통과, 넘기면 심판이 &ldquo;<b>펑!</b>&rdquo;과 함께 휘슬을 불고 상대 팀 킥인을 선언한다.</li>
+        <li>기록은 스톱워치로 실제 시간을 재어 심판이 <b>너무 빨리 세지 않았는지</b> 확인한다.</li>
+        <li>차는 사람은 3.5초와 4.5초를 섞어 시도해 심판을 시험한다.</li>
+        <li>다섯 번마다 역할을 바꾼다.</li>
+        </ol>
+      </div>
+      <div class="block">
+        <h4>응용<em>Advanced</em></h4>
+        <ol>
+        <li>킥인 · 코너킥 · 프리킥 · 골클리어런스로 <b>상황을 바꿔 가며</b> 돌린다.</li>
+        <li>응원 소리를 크게 낸 상태에서 진행해, <b>손가락이 소리보다 잘 전달된다</b>는 것을 확인한다.</li>
+        <li>골키퍼가 자기 진영에서 볼을 오래 가진 상황까지 넣어 4초를 센다.</li>
+        <li>두 심판이 동시에 세어 <b>카운트 속도가 같은지</b> 맞춰 본다.</li>
+        </ol>
+      </div>
+      <div class="tipbox"><strong>4초는 보여 주는 것</strong>손가락을 크게 펴서 세면 선수들이 스스로 서둘러 <b>휘슬을 불 일 자체가 줄어듭니다.</b> 좋은 심판은 반칙을 많이 잡는 사람이 아니라 반칙이 덜 나오게 하는 사람입니다.</div>
+    </section>
+  <section class="page">
+      <span class="pnum">08</span>
+      <div class="ahead" style="border-color:var(--ink)">
+        <span class="badge" style="color:var(--ink)">심판 훈련 게임 · 풋살</span>
+        <div><h2 style="color:var(--ink)">더 해볼 수 있는 네 가지</h2><p class="sub">5 ~ 10분짜리 짧은 훈련</p></div>
+      </div>
+      <p class="lead" style="font-size:8.4pt">풋살 심판의 일은 대부분 <b>시간과 숫자를 다루는 일</b>입니다. 네 가지 모두 코트 절반이면 됩니다.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.6mm">
+        <div class="card" style="padding:2.8mm 3mm; border-color:#DCE3EC">
+        <h6 style="font-size:9pt; margin-bottom:1mm">볼 멈췄니 라인 밟았니</h6>
+        <p style="font-size:7.4pt; margin-bottom:1.5mm"><b style="color:#8A6A12">준비물</b> 볼 1개</p>
+        <p style="font-size:7.4pt">킥인을 하며 <b>구르는 볼 차기 · 라인 안쪽에서 차기</b>를 몰래 섞는다.<br>심판은 어느 조건이 깨졌는지 손가락 1 · 2로 답한다.</p>
+        <p style="font-size:6.8pt; color:#9AA6B4; margin-top:1.5mm">규칙 적용 · 시선 이동 · 시간</p>
+      </div><div class="card" style="padding:2.8mm 3mm; border-color:#DCE3EC">
+        <h6 style="font-size:9pt; margin-bottom:1mm">파울 카운터 릴레이</h6>
+        <p style="font-size:7.4pt; margin-bottom:1.5mm"><b style="color:#8A6A12">준비물</b> 기록판</p>
+        <p style="font-size:7.4pt">반칙이 나올 때마다 기록이 &ldquo;파란 팀 <b>세 번째</b>&rdquo;를 외친다.<br>심판이 복창하고, 여섯 번째에서 제2 페널티 마크를 가리키면 성공.</p>
+        <p style="font-size:6.8pt; color:#9AA6B4; margin-top:1.5mm">기록·진행 · 소통·존중 · 소음</p>
+      </div><div class="card" style="padding:2.8mm 3mm; border-color:#DCE3EC">
+        <h6 style="font-size:9pt; margin-bottom:1mm">슬라이딩 잡기</h6>
+        <p style="font-size:7.4pt; margin-bottom:1.5mm"><b style="color:#8A6A12">준비물</b> 조끼, 볼</p>
+        <p style="font-size:7.4pt">수비가 발을 뻗는 동작과 몸을 던지는 동작을 번갈아 한다.<br>심판은 <b>슬라이딩인지 아닌지</b>만 구분해 손을 든다.</p>
+        <p style="font-size:6.8pt; color:#9AA6B4; margin-top:1.5mm">반칙 식별 · 공정성 · 공간</p>
+      </div><div class="card" style="padding:2.8mm 3mm; border-color:#DCE3EC">
+        <h6 style="font-size:9pt; margin-bottom:1mm">손이냐 발이냐</h6>
+        <p style="font-size:7.4pt; margin-bottom:1.5mm"><b style="color:#8A6A12">준비물</b> 볼, 골대</p>
+        <p style="font-size:7.4pt">골키퍼가 골클리어런스를 <b>손으로</b> 하는 장면과 발로 차는 장면을 섞는다.<br>심판은 잘못된 재개를 잡아내고 올바른 방법을 말한다.</p>
+        <p style="font-size:6.8pt; color:#9AA6B4; margin-top:1.5mm">재개 방법 · 규칙 적용 · 시간</p>
+      </div>
+      </div>
+      <div class="tipbox" style="margin-top:4mm"><strong>연결</strong>축구편의 「오프사이드 청기백기」와 나란히 해 보면, 두 종목의 차이가 몸으로 구분됩니다.</div>
+    </section>
+</div>
+<div class="spread">
+  <section class="page">
+    <span class="pnum">09</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">시그널 도감</h2><p class="sub">풋살에만 있는 신호를 굵게</p></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:2.4mm">
+      <div class="card" style="padding:2.2mm; text-align:center; border-color:#FFE1A3; background:#FFFBEF">
+        <svg viewBox="0 0 120 116" style="width:100%"><use href="#ref" width="54" height="86" x="33" y="18"/><path d="M73 52 L86 18" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><circle cx="90" cy="12" r="9" fill="#F8D6B6"/><path d="M86 6 v-4M92 6 v-4M98 8 v-4" stroke="#F8D6B6" stroke-width="3" stroke-linecap="round"/></svg>
+        <h6 style="justify-content:center; font-size:8.2pt; color:#8A6A12">4초 카운트</h6><p style="font-size:7pt">손을 들어 손가락으로 1 · 2 · 3 · 4를 크게 세어 보입니다.</p>
+      </div>
+      <div class="card" style="padding:2.2mm; text-align:center; border-color:#FFE1A3; background:#FFFBEF">
+        <svg viewBox="0 0 120 116" style="width:100%"><use href="#ref" width="54" height="86" x="33" y="18"/><path d="M47 52 L26 34" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><path d="M73 52 L94 34" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><rect x="22" y="24" width="24" height="7" rx="3" fill="#F8D6B6"/><rect x="76" y="24" width="24" height="7" rx="3" fill="#F8D6B6"/></svg>
+        <h6 style="justify-content:center; font-size:8.2pt; color:#8A6A12">타임아웃</h6><p style="font-size:7pt">두 손으로 T자를 만들어 요청 팀 쪽을 향해 보입니다.</p>
+      </div>
+      <div class="card" style="padding:2.2mm; text-align:center; border-color:#FFE1A3; background:#FFFBEF">
+        <svg viewBox="0 0 120 116" style="width:100%"><use href="#ref" width="54" height="86" x="33" y="18"/><path d="M73 52 L104 34" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><circle cx="106" cy="32" r="5.4" fill="#F8D6B6"/><circle cx="30" cy="88" r="6" fill="#F2726F"/><text x="30" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="#C9504D">10m</text></svg>
+        <h6 style="justify-content:center; font-size:8.2pt; color:#8A6A12">제2 페널티 마크</h6><p style="font-size:7pt">누적 파울 6회부터. 10m 마크를 팔로 분명히 가리킵니다.</p>
+      </div>
+      <div class="card" style="padding:2.2mm; text-align:center; border-color:#FFE1A3; background:#FFFBEF">
+        <svg viewBox="0 0 120 116" style="width:100%"><use href="#ref" width="54" height="86" x="33" y="18"/><path d="M73 52 L106 46" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><circle cx="108" cy="45" r="5.4" fill="#F8D6B6"/><use href="#ball" width="14" height="14" x="16" y="86"/><line x1="10" y1="100" x2="60" y2="100" stroke="#16304F" stroke-width="2"/></svg>
+        <h6 style="justify-content:center; font-size:8.2pt; color:#8A6A12">킥인</h6><p style="font-size:7pt">공격 방향을 수평으로 가리키고, 이어서 4초를 셉니다.</p>
+      </div>
+      <div class="card" style="padding:2.2mm; text-align:center; border-color:#FFE1A3; background:#FFFBEF">
+        <svg viewBox="0 0 120 116" style="width:100%"><use href="#ref" width="54" height="86" x="33" y="18"/><path d="M73 54 L100 72" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><circle cx="102" cy="74" r="5.4" fill="#F8D6B6"/><path d="M92 96 a16 16 0 0 1 26 0" fill="none" stroke="#16304F" stroke-width="2"/></svg>
+        <h6 style="justify-content:center; font-size:8.2pt; color:#8A6A12">골클리어런스</h6><p style="font-size:7pt">페널티 에어리어를 가리켜 골키퍼가 손으로 재개함을 알립니다.</p>
+      </div>
+      <div class="card" style="padding:2.2mm; text-align:center; border-color:#DCE3EC">
+        <svg viewBox="0 0 120 116" style="width:100%"><use href="#ref" width="54" height="86" x="33" y="18"/><path d="M73 52 L73 14" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><circle cx="73" cy="10" r="5.4" fill="#F8D6B6"/></svg>
+        <h6 style="justify-content:center; font-size:8.2pt">간접 프리킥</h6><p style="font-size:7pt">팔을 머리 위로. 다른 선수가 볼에 닿을 때까지 유지합니다.</p>
+      </div>
+      <div class="card" style="padding:2.2mm; text-align:center; border-color:#DCE3EC">
+        <svg viewBox="0 0 120 116" style="width:100%"><use href="#ref" width="54" height="86" x="33" y="18"/><path d="M73 52 L106 46" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><circle cx="108" cy="45" r="5.4" fill="#F8D6B6"/><path d="M28 34 v-8M20 30 h16" stroke="#C9504D" stroke-width="3" stroke-linecap="round"/></svg>
+        <h6 style="justify-content:center; font-size:8.2pt">직접 프리킥 · 누적</h6><p style="font-size:7pt">방향을 가리킨 뒤, 기록석을 향해 누적 파울임을 함께 알립니다.</p>
+      </div>
+      <div class="card" style="padding:2.2mm; text-align:center; border-color:#DCE3EC">
+        <svg viewBox="0 0 120 116" style="width:100%"><use href="#ref" width="54" height="86" x="33" y="18"/><path d="M47 52 L18 32" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><circle cx="16" cy="30" r="5.4" fill="#F8D6B6"/><path d="M73 52 L102 32" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><circle cx="104" cy="30" r="5.4" fill="#F8D6B6"/></svg>
+        <h6 style="justify-content:center; font-size:8.2pt">어드밴티지</h6><p style="font-size:7pt">두 팔을 앞 위로. 휘슬 없이 계속 진행시킵니다.</p>
+      </div>
+      <div class="card" style="padding:2.2mm; text-align:center; border-color:#DCE3EC">
+        <svg viewBox="0 0 120 116" style="width:100%"><use href="#ref" width="54" height="86" x="33" y="18"/><path d="M73 52 L82 24" stroke="#25313F" stroke-width="7" stroke-linecap="round"/><rect x="76" y="4" width="13" height="19" rx="2.5" fill="#FFC53D" stroke="#D9A200" stroke-width="1.3"/></svg>
+        <h6 style="justify-content:center; font-size:8.2pt">경고 · 퇴장</h6><p style="font-size:7pt">카드를 머리 위로. 퇴장 시 팀 인원과 시간 관리는 기록석과 확인합니다.</p>
+      </div>
+    </div>
+    <div class="tipbox" style="margin-top:3mm"><strong>노란 칸이 풋살의 얼굴</strong>4초 카운트 · 타임아웃 · 제2 페널티 마크 · 킥인 · 골클리어런스. 이 다섯은 축구에는 없는 신호입니다. 여기부터 익히면 됩니다.</div>
+  </section>
+  <section class="page">
+    <span class="pnum">10</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">필기 문제은행과 미션카드</h2><p class="sub">3급 자격 · 15문항 · 맞힌 개수 ÷ 3 → 5점 환산</p></div>
+    </div>
+    <h6 style="font-size:8.8pt; margin:0 0 1.2mm; color:var(--lv1)">O · X 문제</h6>
+    <p style="font-size:7.5pt; line-height:1.72; margin:0 0 2.5mm; color:#33465C">
+      1. 킥인으로 찬 볼이 그대로 상대 골에 들어가면 득점이 인정된다. (　)　　2. 풋살에는 오프사이드가 없다. (　)<br>
+      3. 골클리어런스는 골키퍼가 발로 차서 재개한다. (　)　　4. 킥인은 4초 안에 이루어져야 한다. (　)<br>
+      5. 타임아웃은 각 팀이 한 피리어드에 한 번 쓸 수 있다. (　)
+    </p>
+    <h6 style="font-size:8.8pt; margin:0 0 1.2mm; color:var(--lv2)">단답형</h6>
+    <p style="font-size:7.5pt; line-height:1.72; margin:0 0 2.5mm; color:#33465C">
+      6. 페널티 마크는 골라인에서 몇 m 떨어져 있는가? _______　　7. 제2 페널티 마크는 몇 m인가? _______<br>
+      8. 한 팀의 코트 위 인원은 골키퍼를 포함해 몇 명인가? _______　　9. 풋살 볼은 몇 호인가? _______<br>
+      10. 한 피리어드에 팀 누적 파울이 몇 번째부터 제2 페널티 마크 킥이 주어지는가? _______
+    </p>
+    <h6 style="font-size:8.8pt; margin:0 0 1.2mm; color:var(--lv3)">객관식</h6>
+    <p style="font-size:7.5pt; line-height:1.68; margin:0 0 2.5mm; color:#33465C">
+      11. 볼이 터치라인을 넘었을 때 재개 방법은?　① 스로인　② 킥인　③ 드롭볼　④ 코너킥<br>
+      12. 4초 규칙이 적용되지 <b>않는</b> 것은?　① 킥인　② 코너킥　③ 골클리어런스　④ 페널티킥<br>
+      13. 골키퍼가 자기 진영에서 볼을 4초 넘게 가지고 있으면?　① 경고　② 상대 팀 간접 프리킥　③ 페널티킥　④ 그대로 진행<br>
+      14. 공식 경기의 경기 시간은?　① 전 · 후반 각 15분　② 전 · 후반 각 20분 실제 시간　③ 45분씩　④ 제한 없음<br>
+      15. 킥인 · 코너킥 · 프리킥에서 상대가 떨어져야 하는 거리는?　① 3m　② 5m　③ 9.15m　④ 10m
+    </p>
+    <p class="small" style="margin:0 0 3mm; border-top:1.4px solid var(--line); padding-top:2mm"><b>정답</b>　1 ✕　2 ○　3 ✕　4 ○　5 ○　6 6m　7 10m　8 5명　9 4호　10 6번째　11 ②　12 ④　13 ②　14 ②　15 ②</p>
+    <h6 style="font-size:8.8pt; margin:0 0 1.5mm">미션카드 예시 <span style="font-size:7.2pt; color:#9AA6B4; font-weight:600">선수에게 비공개로</span></h6>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:2mm">
+      <div style="border:1.3px dashed #B7C2D0; border-radius:2.5mm; padding:2mm; font-size:7pt; color:#33465C">킥인을 <b>일부러 5초쯤</b> 끌어 보기</div>
+      <div style="border:1.3px dashed #B7C2D0; border-radius:2.5mm; padding:2mm; font-size:7pt; color:#33465C">킥인을 <b>굴러가는 볼</b>로 차 보기</div>
+      <div style="border:1.3px dashed #B7C2D0; border-radius:2.5mm; padding:2mm; font-size:7pt; color:#33465C">골키퍼가 자기 진영에서 <b>볼을 오래</b> 들고 있기</div>
+      <div style="border:1.3px dashed #B7C2D0; border-radius:2.5mm; padding:2mm; font-size:7pt; color:#33465C">교체 구역이 <b>아닌 곳</b>으로 들어가 보기</div>
+      <div style="border:1.3px dashed #B7C2D0; border-radius:2.5mm; padding:2mm; font-size:7pt; color:#33465C">킥인할 때 상대가 <b>5m 안쪽</b>에 서 있기</div>
+      <div style="border:1.3px dashed #B7C2D0; border-radius:2.5mm; padding:2mm; font-size:7pt; color:#33465C">모든 재개를 <b>정확한 자세로</b> 하기 (반칙 아님 카드)</div>
+    </div>
+    <p class="small" style="margin-top:2.5mm">※ 실기 시험 체크포인트(위치 · 휘슬 · 시그널 · 재개 · 일관성 · 태도)는 모든 종목 공통입니다. 축구편 08쪽의 표를 그대로 사용하세요. 풋살에서는 <b>4초 카운트와 누적 파울 확인</b>을 &lsquo;재개&rsquo; 항목에 함께 봅니다.</p>
+  </section>
+</div>
+
+<div class="spread">
+  <section class="page">
+    <span class="pnum">11</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">휘슬 불기 전에</h2><p class="sub">심판의 일은 경기가 시작되기 전에 먼저 시작된다</p></div>
+    </div>
+    <div class="field plain" style="padding:3.5mm">
+      <svg viewBox="0 0 560 150">
+        <rect x="14" y="14" width="286" height="122" rx="8" fill="#EAF1F8"/>
+        <text x="30" y="36" font-size="11.5" font-weight="800" fill="#16304F">볼 바운드 테스트</text>
+        <line x1="40" y1="112" x2="288" y2="112" stroke="#16304F" stroke-width="2"/>
+        <circle cx="74" cy="50" r="8" fill="#F2A93B" stroke="#C97E12" stroke-width="1.4"/>
+        <text x="90" y="47" font-size="9.5" font-weight="700" fill="#42566D">2m 높이에서</text>
+        <text x="90" y="59" font-size="9.5" font-weight="700" fill="#42566D">떨어뜨린다</text>
+        <line x1="74" y1="62" x2="74" y2="104" stroke="#8A9BAE" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <path d="M70 102 L74 110 L78 102 Z" fill="#8A9BAE"/>
+        <path d="M74 112 Q106 74 138 112" fill="none" stroke="#16304F" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <rect x="148" y="74" width="134" height="20" rx="4" fill="#DFF3E8" stroke="#2E8B6B" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="215" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#1F6B52">첫 바운드 50 ~ 65cm</text>
+        <circle cx="106" cy="80" r="7" fill="#F2A93B" stroke="#C97E12" stroke-width="1.4"/>
+        <text x="30" y="130" font-size="10" fill="#42566D">무릎 높이쯤에서 멈추면 풋살공입니다.</text>
+
+        <rect x="312" y="14" width="234" height="122" rx="8" fill="#FFFBEF"/>
+        <text x="328" y="36" font-size="11.5" font-weight="800" fill="#8A6A12">4호 볼 · 눈이 아니라 손으로</text>
+        <text x="328" y="58" font-size="10.5" fill="#5C4A18">둘레 62 ~ 64cm</text>
+        <text x="328" y="76" font-size="10.5" fill="#5C4A18">무게 400 ~ 440g</text>
+        <text x="328" y="94" font-size="10.5" fill="#5C4A18">공기압 0.6 ~ 0.9기압</text>
+        <line x1="328" y1="104" x2="530" y2="104" stroke="#E4D6AC" stroke-width="1.4"/>
+        <text x="328" y="120" font-size="9.5" fill="#7A6534">축구 5호는 둘레 68 ~ 70cm. 크기도 다르지만</text>
+        <text x="328" y="132" font-size="9.5" font-weight="700" fill="#8A6A12">무엇보다 훨씬 덜 튑니다.</text>
+      </svg>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.2mm; margin-top:1mm">
+      <div class="card" style="padding:2.6mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:1mm"><span class="chip" style="background:var(--ink)">01</span>선수 장비</h6><p style="font-size:7.2pt; line-height:1.5">장신구는 <b>전부 뺀다</b> — 목걸이 · 반지 · 귀걸이 · 머리핀까지. 테이프로 감아 가리는 것도 허용되지 않습니다.<br>정강이 보호대는 스타킹으로 완전히 덮습니다.<br>주장 완장은 한 팀에 한 명, 보이게.<br>두 팀 · 두 골키퍼 · 심판, <b>네 색이 서로 달라야</b> 합니다.</p></div>
+      <div class="card" style="padding:2.6mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:1mm"><span class="chip" style="background:var(--ink)">02</span>볼</h6><p style="font-size:7.2pt; line-height:1.5">4호 저반발 볼인지 <b>바운드 테스트</b>로 확인합니다. 허리까지 튀면 축구공입니다.<br>공기압이 높으면 많이 튀어 4초 안에 재개하기가 어려워집니다.<br>여분 한 개를 기록석에 둡니다. 경기 중 볼에 결함이 생기면 그 지점에서 <b>드롭볼</b>로 재개합니다.</p></div>
+      <div class="card" style="padding:2.6mm 3mm; border-color:#FFE1A3; background:#FFFBEF"><h6 style="font-size:8.4pt; margin-bottom:1mm"><span class="chip" style="background:var(--whistle); color:#5C4A18">03</span>골대와 코트 <span style="font-size:6.6pt; color:#8A6A12; font-weight:700">안전</span></h6><p style="font-size:7.2pt; line-height:1.5">풋살 골대는 <b>바닥에 단단히 고정하지 않습니다.</b> 부딪쳤을 때 더 위험하기 때문입니다. 대신 넘어지지 않도록 <b>뒤쪽을 눌러</b> 둡니다.<br>라인이 끊긴 곳은 테이프로 잇습니다. 점선은 라인이 아닙니다.<br>바닥의 물기 · 모래, 코트 밖 가까이의 가방 · 의자를 치웁니다.</p></div>
+      <div class="card" style="padding:2.6mm 3mm; border-color:#DCE3EC"><h6 style="font-size:8.4pt; margin-bottom:1mm"><span class="chip" style="background:var(--ink)">04</span>심판 준비물</h6><p style="font-size:7.2pt; line-height:1.5">휘슬(소리 확인) · 시계(멈췄다 갈 수 있는 것) · 옐로와 레드 카드 · 적을 것.<br>누적 파울과 타임아웃을 기억으로 버티면 반드시 틀립니다.<br>시작 전에 양 팀 주장과 인사하고, 오늘 특히 볼 규칙 하나를 짚어 줍니다.</p></div>
+    </div>
+    <div class="tipbox" style="margin-top:3mm"><strong>의심이 아니라 지키는 일</strong>장비 점검을 선수를 의심하는 절차로 느끼면 아이들이 싫어합니다. &ldquo;네가 다치지 않게 보는 것&rdquo;이라고 먼저 말해 주세요. 수업에서는 <b>3급 학생이 점검을 하고 2급 학생이 확인</b>하는 순서로 두면, 점검 자체가 급수 훈련이 됩니다.</div>
+  </section>
+  <section class="page">
+    <span class="pnum">12</span>
+    <div class="ahead" style="border-color:var(--ink)">
+      <span class="badge" style="color:var(--ink)">종목편 · 풋살</span>
+      <div><h2 style="color:var(--ink)">승부가 나지 않았을 때</h2><p class="sub">승부차기 운영과 퇴장 2분</p></div>
+    </div>
+    <div class="block" style="border-top-color:var(--line); padding-top:0; margin-top:0">
+      <h4 style="color:var(--ink)">승부차기<em>Kicks from the penalty mark</em></h4>
+      <ol>
+        <li>승부차기는 <b>경기의 일부가 아닙니다.</b> 여기서 나온 득점은 경기 점수에 넣지 않습니다.</li>
+        <li><b>1차 토스</b>로 어느 골대에서 찰지, <b>2차 토스</b>로 선축과 후축을 정합니다. 벤치 위치는 후반 그대로 둡니다.</li>
+        <li>부상이나 퇴장으로 경기에서 빠진 선수를 제외하면 <b>교체 선수를 포함한 모두</b>가 찰 수 있습니다. 순서는 팀이 정하고, 심판에게 미리 알릴 필요는 없습니다.</li>
+        <li>다섯 명씩 번갈아 찹니다. 남은 킥을 다 넣어도 따라잡을 수 없게 되면 그 자리에서 끝냅니다.</li>
+        <li>5 : 5가 끝나고도 같다면 <b>한 명씩 번갈아</b> 차서, 같은 횟수를 찼을 때 한 골이 앞선 팀이 이깁니다.</li>
+        <li>한 팀의 <b>자격 있는 선수가 모두 한 번씩 차기 전에는</b> 누구도 두 번째 킥을 찰 수 없습니다. 순서는 다음 바퀴에 바꿔도 됩니다.</li>
+      </ol>
+    </div>
+    <div style="display:flex; gap:3mm; margin:1mm 0 3mm">
+      <div class="card" style="flex:1; padding:2.8mm 3mm; border-color:#C7D3E2"><h6 style="font-size:8.4pt">인원이 다를 때</h6><p style="font-size:7.4pt">많은 쪽이 <b>그대로 할지, 적은 쪽에 맞춰 줄일지 고를 수 있습니다.</b> 줄이기로 했다면 빠지는 선수의 이름과 번호를 심판에게 알립니다. 빠진 선수는 킥도, 골키퍼도 할 수 없습니다.</p></div>
+      <div class="card" style="flex:1; padding:2.8mm 3mm; border-color:#C7D3E2"><h6 style="font-size:8.4pt">심판은 이렇게 나눈다</h6><p style="font-size:7.4pt">한 심판은 <b>골라인 쪽</b>에서 골키퍼가 미리 나왔는지를, 다른 심판은 <b>페널티 마크 쪽</b>에서 키커와 볼을 봅니다. 기록석은 <b>두 번 차는 선수가 없는지</b> 확인합니다.</p></div>
+    </div>
+    <h6 style="font-size:8.8pt; margin:0 0 1.5mm">퇴장이 나온 뒤 — 2분과 보충</h6>
+    <table style="width:100%; border-collapse:collapse; font-size:7.6pt">
+      <tr style="background:var(--ink); color:#fff"><th style="padding:1.4mm; text-align:left; width:18%">인원</th><th style="padding:1.4mm; text-align:left; width:30%">누가 득점</th><th style="padding:1.4mm; text-align:left">결과</th></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.45mm; font-weight:800">5 : 4</td><td style="padding:1.45mm">많은 쪽(5명)</td><td style="padding:1.45mm; background:#F2FAF7">적은 쪽이 한 명 보충 &rarr; 5 : 5</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.45mm; font-weight:800">5 : 4</td><td style="padding:1.45mm">적은 쪽(4명)</td><td style="padding:1.45mm; background:#FDF3F2">그대로 &mdash; 2분을 채웁니다</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.45mm; font-weight:800">4 : 4</td><td style="padding:1.45mm">어느 쪽이 넣어도</td><td style="padding:1.45mm; background:#FDF3F2">그대로 &mdash; 각자 자기 2분을 채웁니다</td></tr>
+      <tr style="border-bottom:1px solid var(--line)"><td style="padding:1.45mm; font-weight:800">5 : 3</td><td style="padding:1.45mm">많은 쪽(5명)</td><td style="padding:1.45mm; background:#F2FAF7">적은 쪽이 <b>한 명만</b> 보충 &rarr; 5 : 4</td></tr>
+      <tr><td style="padding:1.45mm; font-weight:800">2분 경과</td><td style="padding:1.45mm">득점과 관계없이</td><td style="padding:1.45mm; background:#F2FAF7">바로 보충</td></tr>
+    </table>
+    <p class="small" style="margin:1mm 0 0">퇴장 2분은 <b>시계가 가는 동안에만</b> 줄어듭니다. 보충 시점은 기록석이 알려 주고, 연장전과 승부차기 방식은 <b>대회요강에 따라 달라집니다.</b></p>
+    <div class="tipbox" style="margin-top:1.8mm"><strong>학급 리그에서는</strong><b>무승부를 그대로 둘지</b>를 리그 규정에 먼저 합의해 두세요. 승부차기를 쓰기로 했다면 다섯 명 대신 <b>세 명</b>으로 줄여도 됩니다. 단, 그 결정은 대회 시작 전에 모두가 듣는 자리에서 해야 합니다.</div>
+  </section>
+</div>
+
+</div>
+</body>
+</html>
